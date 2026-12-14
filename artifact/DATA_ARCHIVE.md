@@ -9,7 +9,7 @@ The data behind Study B1's registered and post-registration results are archived
 | Record | https://zenodo.org/records/24295675 |
 | Version | 1.1, published 2026-11-16 |
 | Earlier version | 1.0, published 2026-11-16: [10.5281/zenodo.24292422](https://doi.org/10.5281/zenodo.24292422), https://zenodo.org/records/24292422 |
-| Licence | CC BY 4.0 for the data and text; the analysis code is released separately under MIT |
+| Licence | CC BY 4.0 for the study's data and text. Third-party material inside the archive is not covered (see below). The analysis code will be released under MIT at publication |
 | Files | 9, 1,534,956,064 bytes in all |
 
 Version 1.1 adds amendment no. 7 (a correction of amendment no. 6) to the linked registration. It differs from
@@ -40,6 +40,20 @@ byte-identical, so the data are unchanged. The copy of `README.md` inside `docum
   matched to the hashes registered at `prereg-tag2b`.
 - The registered analysis outputs inside `analysis.tar.gz` carry the SHA-256 sums cited in the registration notes and
   in the Level 1 file.
+
+## Third-party material in the archive
+
+The archive includes material that belongs to others. It is there so that the study can be checked and repeated. It
+stays under its owners' terms, and CC BY 4.0 does not cover it. [`NOTICE.md`](../NOTICE.md) gives the sources.
+
+- The conference mini-track titles and descriptions used as topics (HICSS-59 call for papers), inside the logged
+  prompts in `run_data_main.tar.gz` and `run_data_pilot.tar.gz`.
+- Publisher abstracts, inside the stored Crossref and OpenAlex answers in `verification_caches.tar.gz` and inside
+  the label files in `verification_labels.tar.gz` and `analysis.tar.gz`.
+
+All model replies in the run logs are AI-generated.
+
+The package's own `README.md` describes the analysis code as "released separately under MIT"; it is released at publication.
 
 ## To check a download
 

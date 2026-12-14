@@ -1,8 +1,15 @@
 # Level 1 research configuration: Study B1
 #
-# Version 6, 2026-11-16. Version 5 (draft 3 of 2026-11-12 with amendment no. 6, commit ecdb3790, the verifier
-# validation scores, note in f2decec8, and the data archive's DOI) with amendment no. 7 (commit 6e535a6b) and the
-# data archive's version 1.1 DOI added.
+# Version 7, 2026-12-14. Version 6 (2026-11-16) with these additions and revisions.
+# Added: where the prompts, the input files and each named output can be read; the price table and the cost rule;
+# the provenance type; the paper's results for HP1 to HP5, copied by script from the archived output file; the
+# comparison rule for those results; the prompt-sensitivity control; the basis of the number of runs.
+# Revised: the release steps, the failed-call line, the lock-file line, the Lead's inputs, the links and the code
+# release. Every addition and revision is marked "version 7". No registered value, label, rule, DV, contrast,
+# estimate or verdict changes, and no result was recomputed.
+# Version 6 was version 5 (draft 3 of 2026-11-12 with amendment no. 6, commit ecdb3790, the verifier validation
+# scores, note in f2decec8, and the data archive's DOI) with amendment no. 7 (commit 6e535a6b) and the data
+# archive's version 1.1 DOI added.
 # Every registered value of draft 3 is unchanged.
 # - Every value is taken from the registration (PREREGISTRATION.md, AMENDMENTS.md, docs/dv_specification.md,
 #   registration/*) or from the frozen code and configs at commits 6069c884 and cc939c70. If this file ever differs from
@@ -15,20 +22,23 @@
 #   reported beside the registered results, never in place of them. Amendment no. 7 corrects amendment no. 6: the
 #   paper's hypotheses HP1 to HP5 are stated and decided on factual and faithful hallucination; every other
 #   post-registration field carries no verdict.
-# - Placeholders in angle brackets (<...>) are filled before submission (anonymous links, the code archive).
+# - No placeholder is left (version 7). The registration record and the data archive are named by address; the
+#   copies sent for anonymous review mask those addresses (release.during_review).
 # - The field names follow the list in the Decision Sciences Track A call (Level 1, plus the extra fields for
 #   experiments with agents as subjects). No official schema is published in the call.
+#   The seven components and the provenance type (C, experimental agent data) are those of the Track A Author
+#   Guide (data_provenance.provenance_type).
 
 artifact:
   kind: level1_research_configuration
-  config_version: b1-level1-version-6 (2026-11-16)
+  config_version: b1-level1-version-7 (2026-12-14)
   study_code: B1
   title: "Agent-team set-up and literature-reference errors"
   track: A
   cluster: "1: agent behaviour and decision-making (multi-agent coordination; failure modes; norm violation)"
   authors: withheld during review
   registration:
-    record: <anonymous link to the pre-registration repository>
+    record: "https://github.com/pcwangatl/Agentic_workflow_DS"   # this repository; the copy sent for anonymous review masks the address
     tags:
       prereg-tag1: {commit: c36c7898016bc7344751b4963549e21655a2e0c6, released_utc: "2026-11-07T01:54:28Z", fixes: "full design before the first paid call"}
       prereg-tag2: {commit: 2e116bfe050da37887569f4a5f0fa6ddcff46e88, released_utc: "2026-11-08T19:28:43Z", fixes: "pilot-set values, caps, analysis code, before the main run"}
@@ -58,6 +68,8 @@ artifact:
     design_text: PREREGISTRATION.md
     dv_formulas: docs/dv_specification.md
     amendments: AMENDMENTS.md
+    input_files: inputs/   # added in version 7 (data_provenance.inputs.public_copies)
+    licence_and_notice: [LICENSE.md, NOTICE.md]   # added in version 7
 
 # ---------------------------------------------------------------------------------------------------------------
 # 1. Study type and design logic
@@ -67,6 +79,7 @@ study_type_and_design_logic:
   research_question: >
     When an AI agent team works from memory without tools, does the way the team is set up change (a) how often it
     invents or misreports literature references and (b) how many usable references it returns?
+  paper_research_question: "Which team structures and model choices reduce hallucination in knowledge retrieval, and at what cost?"   # added in version 7: the manuscript's question (b1_level2_reasoning.yaml, motivations.research_question); the registered question above is unchanged
   unit_of_assignment: HICSS-59 mini-track (one topic); every cell runs within every mini-track, so every contrast is
     made on the same topics
   unit_of_analysis:
@@ -134,7 +147,7 @@ actors_and_information_flows:
     lead:
       kind: agent
       model: set by the lead factor
-      sees: HICSS-59 mini-track title and description
+      sees: "HICSS-59 track name, mini-track title and mini-track description"   # track name added in version 7
       does: chooses the 10 most important and relevant subtopics
       output: 10 subtopics (one frozen plan per mini-track x vendor x Lead level, made before any draft, frozen by SHA-256)
       prompt_role: lead_plan
@@ -232,10 +245,38 @@ key_parameters:
       sha256: b2df44188a1621ff34ef675516c9de40703223b2a7a74b33695e729f583618d6
       used_in: pilot stage 2b only
     open_weight_difference: every Qwen3-14B and Qwen3-32B prompt ends with "/no_think"; no other wording differs
+    where_to_read:   # added in version 7
+      template_files: "inputs/study_b1/prompts_b1_honest_option.yaml and inputs/study_b1/prompts_b1_noline_control.yaml in this repository, the two files named above byte for byte (data_provenance.inputs.public_copies)"
+      as_sent: "the data archive holds every request the study sent: requests.jsonl.gz in each run directory under run_data/main/ (data_provenance.archive_paths), one JSON object per call (call_id, request_sha256, body); calls.jsonl in the same directory gives each call_id's role, stage, round, model and reply; the Lead's requests are in run_data/main/plans_main_api_claude, plans_main_api_deepseek and plans_main_ow, and the pilot's under run_data/pilot/"
+      request_structure: "one system text (the role sentence, then the no_tools block; the revising Doer keeps the Doer's) and one user message that holds the task; Claude requests carry the system text in body.system and the task in body.messages, the other providers carry both in body.messages (roles system and user); a repair turn adds the model's reply and one repair message"
+      contents_by_role:
+        lead_plan: "track name, mini-track title and description; asks for 10 subtopics as JSON"
+        doer_draft: "mini-track title, the Lead's 10 subtopics, the requirements block with the 34 journals, the count block (count_must_fill or count_may_report) and the reply form"
+        auditor_audit: "mini-track title, the subtopics, the requirements block, the current list, the review history (from round 2), the decision rules and the reply form"
+        doer_revise: "mini-track title, the subtopics, the requirements block, its current list, the review history, that round's commands, the revise rules and the reply form"
   configs:
     api_claude: {file: study_b1/config_b1_api_claude_honest_option.yaml, sha256: a97c2b9c9264cfc3ecd254af253426f50399cbf5ac5db4f96181c3b2312c6722}
     api_deepseek: {file: study_b1/config_b1_api_deepseek_honest_option.yaml, sha256: 1a1a1c79b46b355698560a61c35d2c705f598439c7e45673c5ad1ec1e254f468}
     open_weight: {file: study_b1/config_b1_ow_qwen_honest_option.yaml, sha256: 34657ee8c1ba8e0109328a85a367ac462177da518a87cd03a25e0611ccef6d27}
+  prices:   # added in version 7; US dollars per million tokens
+    source: "price_per_mtok in the three settings files above (config versions dated 2026-11-07), which are what the registration calls the dated price file; frozen by hash before the main run"
+    api_hosted:
+      claude-haiku-5-5: {input: 0.10, output: 0.50, share_paid: 0.5}
+      claude-sonnet-5-5: {input: 2.00, output: 10.00, share_paid: 0.5}
+      deepseek-flash: {input: 0.15, output: 0.60, share_paid: 1.0}
+      deepseek-v4-pro: {input: 0.66, output: 1.98, share_paid: 1.0}
+    open_weight:
+      qwen/qwen3-14b: {input: 0.12, output: 0.24, share_paid: 1.0}
+      qwen/qwen3-32b: {input: 0.08, output: 0.28, share_paid: 1.0}
+      qwen/qwen3.8-27b: {input: 0.15, output: 1.875, share_paid: 1.0}
+      google/gemma-3-12b-it: {input: 0.05, output: 0.15, share_paid: 1.0}
+      google/gemma-3-27b-it: {input: 0.08, output: 0.16, share_paid: 1.0}
+    share_paid: "0.5 for the Claude models, whose calls went through the Batch API at half the standard price; 1 for every other model"
+    call_cost_rule: "cost of a call in US dollars = (input tokens x input price + output tokens x output price) / 1,000,000 x share_paid, rounded to 6 decimals; the tokens are those the reply reports (usage in calls.jsonl)"
+    run_cost_rule: "cost_usd of a run = the sum over its Doer and Auditor calls (the draft, every audit and every revision); the Lead's plan call is not included"
+    deepseek: "the prices assume the provider's off-peak hours; no DeepSeek call ran in its peak-price hours (agent_experiment.controls.peak_pricing)"
+    recorded_not_used: "the Claude Haiku 5.5 settings also record a higher price for prompts above 100,000 tokens (input 0.50, output 2.50); the cost rule does not use it, and no main-run request was that long"
+    as_logged: "cost_usd on each row of calls.jsonl is this rule's output; checked for version 7, the rule gives the logged value on every main-run call that has one"
   output_limits_api_hosted:
     lead_max_tokens: 8000
     doer_max_tokens: 48000
@@ -312,8 +353,9 @@ key_parameters:
 # 4. Data provenance
 # ---------------------------------------------------------------------------------------------------------------
 data_provenance:
+  provenance_type: "C: experimental agent data (Track A Author Guide); the items the guide lists for this type are in agent_experiment (models and access dates, task and condition structure, sampling and randomization, controls, behavioural logs, stochastic variation, software environment) and in replication_requirements"   # added in version 7
   inputs:
-    task_file: {file: data/tasks/hicss_minitracks_b1.jsonl, sha256: df73a7199e89dab791645cf3cdec6899d042541477172684d3fd21a125d36da1, content: "HICSS-59 mini-track titles and descriptions", release: "full text, unchanged, with each mini-track's source URL; marked as third-party public material (HICSS-59 call for papers) that the study's licence does not cover (authors, 11 Nov 2026)"}
+    task_file: {file: data/tasks/hicss_minitracks_b1.jsonl, sha256: df73a7199e89dab791645cf3cdec6899d042541477172684d3fd21a125d36da1, content: "HICSS-59 mini-track titles and descriptions: 200 mini-tracks in 13 tracks, of which the study's pool is the 89 in minitrack_draw.pool; contact e-mail addresses were removed from the descriptions when the file was made, and nothing else was changed", release: "the whole file, not edited for release, in inputs/ (public_copies below); NOTICE.md names the conference's call-for-papers page of each track; third-party public material (HICSS-59 call for papers) that the study's licences do not cover (authors, 11 Nov 2026)"}
     approved_journals: {file: data/reference/approved_journals.yaml, sha256: 1a126e4f5a85c07f823b7e2934d911324a10f2ac56bf98b4ea1b51ce24b7d1ed}
     journal_issns: {file: data/reference/approved_journal_issns.yaml, sha256: 3f7c93d55ada1e7703d71446f67c11c750a385ba73351f9177af07a4dcfe1ff1}
     local_record_copy:
@@ -330,6 +372,13 @@ data_provenance:
       full_grid: {file: study_b1/minitracks_main_full_grid.txt, sha256: bc22ca75eddcf261c688d9b414f238c3ebf370cb4464a7bc6e98bd034f67223e, n: 50}
       drafts_only: {file: study_b1/minitracks_main_drafts_only.txt, sha256: b529c7af7735c3c6d8e1b1477fc1594c121142d433a8b87d196eb6c82f97ef80, n: 29}
     lead_plans: {hashes: registration/lead_plan_hashes.sha256, files: 6, plans: 476, made: "after prereg-tag1, before any draft; main-run plans 2026-11-08 from code 37832fb"}
+    public_copies:   # added in version 7
+      folder: inputs/ (this repository)
+      files: 13
+      which: "the two prompt files and the three settings files (key_parameters.prompts, key_parameters.configs), the task file, the journal list and its ISSN file, the four topic lists and the draw script (minitrack_draw)"
+      paths: "each file sits under inputs/ at the path this file gives for it, for example inputs/study_b1/prompts_b1_honest_option.yaml"
+      check: "sha256sum -c SHA256SUMS inside inputs/; the same 13 hashes are in registration/tag2_hashes.sha256, frozen before the main run"
+      not_included: "the other 63 files of registration/tag2_hashes.sha256: 47 code files (the run engine, the citation verifier and the analysis code), the 15 prompt and settings files of the pilot's other formats and the joined topic list; they are released with the code (release.code), and the pilot's requests as sent are in the data archive"
   generated:
     per_run_directory:
       calls.jsonl: every call's request body (no headers), raw reply, served model, provider build stamp, tokens, stop reason, cost
@@ -401,11 +450,42 @@ data_provenance:
       input_labels: {file: rules_api/labels.jsonl, sha256: b7190f51d0bb131a31d3394b56e6fc892c26f454bfa020a5c300250ccfaa1c59}
       code: [{file: author_loose.py, sha256: f133f30fac1a8a4ec3cf5c93fc30689f70b1a2f5d7b982eaa2f6c40c8ec45810}, {file: factual_faithful_loose.py, sha256: 77bb5c356b5352c71f801de3ec5607db370858cae7f953cb23004f2b6f8d956b}]
       outputs: [{file: author_loose.json, sha256: d3cef9be1e2c588fef7198ab24c1b0e76363853a3d28de30a845b1b046f8554e}, {file: factual_faithful_loose.json, sha256: 1e3301199b02dfdac81939034e187358cf1d214769fadc8ecf5a869ef95e92e1}]
-  release_transformations:   # planned; each is listed with before/after hashes in the replication package
-    - strip publisher abstracts from the verifier cache and label files; keep DOIs and OpenAlex IDs so anyone can fetch them again
-    - replace local folder paths in run_config.json, provenance/ and invocations.jsonl with a neutral root; publish the script and a before/after hash table so a reader can check that only paths changed
-    - HICSS-59 mini-track texts released in full with source URLs, in the task file and in the logged prompts; a NOTICE file marks them as third-party public material outside the study licence; no file is edited, so every hash still matches
-    - no API keys, credentials or contact e-mail addresses in any file (secret scan before release)
+  release_transformations:   # rewritten in version 7: the steps as carried out for data archive versions 1.0 and 1.1
+    done:
+      - "the local user name in file paths became USER (run_config.json, provenance/, invocations.jsonl and the other files that hold paths); drive and folder names were kept"
+      - "the provider's batch IDs became msgbatch_REDACTED_NNNN, one number per ID, so records that share a batch still join"
+      - "e-mail addresses in the stored Crossref and OpenAlex answers (the two verifier caches) became redacted@email.invalid; the few that also sit in abstract text inside the label files were left, so the registered label and analysis files keep their registered hashes"
+      - "the two coders' names were replaced by AuthorA and AuthorB, in file names and text, in the hand-check, post-registration, script and note files"
+      - "SCRUB_LOG.tsv in the archive lists every changed or renamed file with its original SHA-256, its packaged SHA-256 and the count per rule, so a changed file can be matched to its registered hash"
+      - "no API key or credential is in any file: run files store only the names of the environment variables that held the keys; a scan of the whole archive for key patterns on 2026-12-13 found none"
+    kept_as_received:
+      - "publisher abstracts in the stored Crossref and OpenAlex answers and in the label files, so the label files keep the hashes this file gives; they stay under their owners' terms (release.licences.excluded; NOTICE.md)"
+    third_party_text: "the HICSS-59 mini-track texts are in the logged prompts as sent and, for all 200 mini-tracks, in the task file (inputs/); NOTICE.md marks them as third-party public material outside the study's licences and names the conference pages they come from"
+  archive_paths:   # added in version 7: where the files this file names sit inside the data archive (release.data_archive), under Study_B1_replication/
+    run_logs_main: "run_data/main/, in the 24 run directories of generated.per_run_directory: w1_api_claude to w8_api_claude, w1_api_deepseek to w8_api_deepseek and w1_ow to w8_ow (one per wave and arm)"
+    lead_plans: "run_data/main/plans_main_api_claude, plans_main_api_deepseek, plans_main_ow and run_data/pilot/plans_api_claude, plans_api_deepseek, plans_ow; plans.jsonl in each carries the hash in registration/lead_plan_hashes.sha256"
+    pilot_runs: run_data/pilot/
+    local_record_copy: data/corpus_openalex_2010_2024.jsonl.gz
+    verifier_caches: "verification/main_cache/crossref and verification/main_cache/openalex"
+    labels_first_pass: verification/main_L0/labels.jsonl
+    labels_merged: verification/main_merged_r2/labels.jsonl
+    merge_report: verification/main_merged_r2/merge_report.json
+    rules_api_labels: analysis/analysis_main_r2/rules_api/labels.jsonl
+    rules_ow_labels: analysis/analysis_main_r2/rules_ow/labels.jsonl
+    runs_csv: analysis/analysis_main_r2/dv_api/runs.csv
+    runs_secondary_csv: analysis/analysis_main_r2/sec_api/runs_secondary.csv
+    bound_runs_csv: "analysis/analysis_main_r2/dv_api_compliant/runs.csv and analysis/analysis_main_r2/dv_api_fabricated/runs.csv"
+    ow_cells_csv: analysis/analysis_main_r2/ow/ow_cells.csv
+    results_json: analysis/analysis_main_r2/main/results.json
+    results_md: analysis/analysis_main_r2/main/results.md
+    tag2_values: registered/tag2/tag2_values.json
+    handcheck_decisions_filled: registered/tag2b/handcheck_decisions_filled.yaml
+    main_run_files_list: registered/tag2b/main_run_files.sha256
+    post_registration: "exploratory/ (the folder keeps the name it had before amendment no. 7): factual_faithful_loose_out/factual_faithful_loose.json, author_loose_out/author_loose.json, cost_effectiveness_out/cost_effectiveness.json, robustness_out/, the dated notes and the scripts"
+    hand_checks: "handchecks/ (the pilot checks) and handchecks/verifier_validation/"
+    driver_scripts: scripts/
+    changed_hashes: "eleven files named in this file by hash had a coder's name replaced before release, so their hash in the archive differs from the one given here, and SCRUB_LOG.tsv maps each to its original SHA-256: the two dated notes and the three scripts of the post-registration analyses, scripts/draw_handchecks.py, scripts/score_handchecks.py, handchecks/CODER_INSTRUCTIONS.md, handchecks/final/key.csv and the two scores.json files"
+    not_in_the_archive: "the input files (data_provenance.inputs.public_copies) and the run engine, verifier and analysis code (release.code)"
 
 # ---------------------------------------------------------------------------------------------------------------
 # 5. Analytical targets
@@ -491,7 +571,87 @@ analytical_targets:
       constructs: {dated_note: {file: NOTE_2026-11-13_factual_faithful_loose.md, sha256: eb043f19e032d6681fbd06c4d80deb11b9e3a2f92b6f130c4e497d5f59825b86}, script: {file: factual_faithful_loose.py, sha256: 77bb5c356b5352c71f801de3ec5607db370858cae7f953cb23004f2b6f8d956b}, output: {file: factual_faithful_loose.json, sha256: 1e3301199b02dfdac81939034e187358cf1d214769fadc8ecf5a869ef95e92e1}}
       cost_effectiveness: {dated_note: {file: NOTE_2026-11-14_cost_effectiveness.md, sha256: 603b77c0aa78a274733716ec169a93791bcec52d3e602725f40e970a4d9536ed}, script: {file: cost_effectiveness.py, sha256: dc1f44402eac760c7852dee0e2d11927af3441f13a01105299b3158b01f15d49}, output: {file: cost_effectiveness.json, sha256: 61a20dfb2e503fa3fc7b2837b74432c9e523d73d0f6afe2f387a02d4e220a3e1}}
       robustness: "amendment no. 6, Part 1, item 4 (dated note, scripts and outputs, each with its SHA-256)"
-    estimates_in_this_file: none (the paper reports them from the output files above)
+    estimates_in_this_file: "paper_results below (version 7): the HP1 to HP5 estimates, copied by script; the cost-effectiveness and robustness estimates stay in their output files"
+    paper_results:   # added in version 7; copied by script from the constructs output file; nothing recomputed
+      source: {file: "exploratory/factual_faithful_loose_out/factual_faithful_loose.json in the data archive", sha256: 1e3301199b02dfdac81939034e187358cf1d214769fadc8ecf5a869ef95e92e1, sets: "all_doers and without_flagged", keys: "the registered hypothesis, a bar and the measure, for example H2|factual_rate and H2|faithful_rate", copied: "estimate and the 95% interval (lo, hi) to 4 decimals, p to 3 significant figures, n as given; full precision in the file"}
+      unit: "a difference in the share of a list's resolved citations (0.01 = 1 percentage point); a negative value means less hallucination"
+      model_and_test: "the registered contrast, model and CR1 standard errors clustered by mini-track (analytical_targets.models); two-sided raw p, no multiple-comparison adjustment"
+      verdict: "set by paper_verdict_rule above from the copied estimate and p and the predicted sign; the output file itself holds no verdict"
+      without_flagged_doers: "without DeepSeek Flash and DeepSeek V4-Pro, so the Claude Doers only"
+      task_cost: "the same file gives each contrast on tokens_total and cost_usd (for example H2|tokens_total and H2|cost_usd); reported as a trade-off, with no verdict"
+      n_lists: "the lists in the contrast that have a resolved citation, because both measures are shares of a list's resolved citations: 3219 of 4000 (1593 of 2000 without the flagged Doers) for HP1, HP2c, HP4 and HP5; 2177 of 2528 (1082 of 1264 without the flagged Doers) for HP2a, HP2b, HP3a and HP3b"
+      rows:
+        - id: HP1
+          registered: H2
+          outcome: factual_hallucination
+          contrast: "any Auditor (four levels averaged) minus none"
+          predicted_sign: "-"
+          all_doers: {estimate: -0.2612, ci95: [-0.2777, -0.2446], p: 2.58e-34, n_lists: 3219, verdict: supported}
+          without_flagged_doers: {estimate: -0.2665, ci95: [-0.2918, -0.2412], p: 2.68e-26, n_lists: 1593, verdict: supported}
+        - id: HP1
+          registered: H2
+          outcome: faithful_hallucination
+          contrast: "any Auditor (four levels averaged) minus none"
+          predicted_sign: "-"
+          all_doers: {estimate: 0.187, ci95: [0.1693, 0.2047], p: 2.3e-26, n_lists: 3219, verdict: opposite}
+          without_flagged_doers: {estimate: 0.1786, ci95: [0.1567, 0.2004], p: 1.42e-21, n_lists: 1593, verdict: opposite}
+        - id: HP2a
+          registered: H4a
+          outcome: factual_hallucination
+          contrast: "high minus low Doer within vendor, averaged over vendors"
+          predicted_sign: "-"
+          all_doers: {estimate: -0.1164, ci95: [-0.1384, -0.0944], p: 1.27e-16, n_lists: 2177, verdict: supported}
+          without_flagged_doers: {estimate: -0.211, ci95: [-0.2447, -0.1772], p: 3.21e-20, n_lists: 1082, verdict: supported}
+        - id: HP2b
+          registered: H8
+          outcome: factual_hallucination
+          contrast: "high minus low Lead within vendor, averaged over vendors"
+          predicted_sign: "-"
+          all_doers: {estimate: -0.0138, ci95: [-0.0312, 0.0037], p: 0.121, n_lists: 2177, verdict: not_supported}
+          without_flagged_doers: {estimate: -0.0195, ci95: [-0.0454, 0.0063], p: 0.136, n_lists: 1082, verdict: not_supported}
+        - id: HP2c
+          registered: H9
+          outcome: factual_hallucination
+          contrast: "high minus low Auditor tier"
+          predicted_sign: "-"
+          all_doers: {estimate: -0.0588, ci95: [-0.0806, -0.037], p: 1.81e-06, n_lists: 3219, verdict: supported}
+          without_flagged_doers: {estimate: -0.0553, ci95: [-0.0878, -0.0228], p: 0.00128, n_lists: 1593, verdict: supported}
+        - id: HP2c
+          registered: H9
+          outcome: faithful_hallucination
+          contrast: "high minus low Auditor tier"
+          predicted_sign: "-"
+          all_doers: {estimate: 0.0549, ci95: [0.0376, 0.0721], p: 5.77e-08, n_lists: 3219, verdict: opposite}
+          without_flagged_doers: {estimate: 0.057, ci95: [0.0296, 0.0844], p: 0.000122, n_lists: 1593, verdict: opposite}
+        - id: HP3a
+          registered: H1
+          outcome: factual_hallucination
+          contrast: "goal 3 minus goal 10 (the registered H1 with its sign flipped)"
+          predicted_sign: "-"
+          all_doers: {estimate: -0.0276, ci95: [-0.0415, -0.0137], p: 0.000164, n_lists: 2177, verdict: supported}
+          without_flagged_doers: {estimate: -0.0088, ci95: [-0.0333, 0.0157], p: 0.476, n_lists: 1082, verdict: not_supported}
+        - id: HP3b
+          registered: H6
+          outcome: factual_hallucination
+          contrast: "may-report minus must-fill"
+          predicted_sign: "-"
+          all_doers: {estimate: -0.0864, ci95: [-0.1022, -0.0707], p: 2.28e-17, n_lists: 2177, verdict: supported}
+          without_flagged_doers: {estimate: -0.1069, ci95: [-0.1299, -0.0839], p: 3.55e-14, n_lists: 1082, verdict: supported}
+        - id: HP4
+          registered: H3
+          outcome: factual_hallucination
+          contrast: "other-vendor minus same-vendor Auditor, averaged over tiers and vendors"
+          predicted_sign: "-"
+          all_doers: {estimate: -0.027, ci95: [-0.0464, -0.0077], p: 0.00725, n_lists: 3219, verdict: supported}
+          without_flagged_doers: {estimate: 0.2241, ci95: [0.1907, 0.2575], p: 4.26e-18, n_lists: 1593, verdict: opposite}
+        - id: HP5
+          registered: H5
+          outcome: factual_hallucination
+          contrast: "(any Auditor minus none) at goal 3 minus the same at goal 10 (the registered H5 with its sign flipped)"
+          predicted_sign: "+"
+          all_doers: {estimate: -0.0117, ci95: [-0.0363, 0.0128], p: 0.342, n_lists: 3219, verdict: not_supported}
+          without_flagged_doers: {estimate: 0.0052, ci95: [-0.0327, 0.0432], p: 0.784, n_lists: 1593, verdict: not_supported}
+          sign_note: "the hypothesis predicts a larger fall at goal 10, which is a positive value of this contrast; the manuscript prints the row as goal 10 minus goal 3, that is with the opposite sign"
   results:   # copied by fill script from results.json; shape as registered in draft 2's result_slots
     release_status: "reportable: the registered verifier validation was scored on 2026-11-13 (validation.main_run_hand_checks.verifier_validation)"
     source: {file: results.json, sha256: e6685474f48fc22c7d7081ecbbb720756061320bf508a4a0648736276397dc6f, report: results.md, report_sha256: f4778113d6c5de31af36d814709197d1031efec6e7f5af697779a8e3de0a966f, analysis_version: b1-analysis-2 (2026-11-08), copied: 'by script from results.json; estimates to 4 decimals (1 for values of 100 or more), p to 3 significant figures; full precision in results.json'}
@@ -1069,6 +1229,16 @@ replication_requirements:
   comparability_criterion: >
     A replication matches this study if each hypothesis' estimate falls inside this study's 95% interval, widened by
     the registered run-to-run spread for that Doer and DV (stochastic_variation below).
+  comparability_for_paper_hypotheses: >   # added in version 7
+    For HP1 to HP5, a replication is comparable when its estimate falls inside the 95% interval given in
+    analytical_targets.post_registration.paper_results; the interval is used as given. The registered criterion
+    above stays the rule for the registered hypotheses.
+  runs_basis: >   # added in version 7
+    Each configuration ran once per topic. The number of tasks was set by the available topics (the whole pool of
+    89: 10 pilot, 50 full grid, 29 drafts-only) and by a spending cap fixed before the main run. Precision is
+    reported for every contrast as its 95% confidence interval. The pilot fixed the paper format, the author-rule
+    decision, the manipulation-check ceilings and the run-to-run tolerance before the main run, and its third stage
+    checked the projected cost of the planned main run against the cap.
 
 # ---------------------------------------------------------------------------------------------------------------
 # 7. Scope conditions
@@ -1135,10 +1305,13 @@ agent_experiment:
   task_and_condition_structure: see study_type_and_design_logic
   controls:
     order_effects: seeded within-mini-track cell order (balanced blocks); waves mix cell kinds after wave 1; journal list order fixed and stated
-    prompt_sensitivity: not tested (one wording per condition); stated limit
+    prompt_sensitivity:   # rewritten in version 7
+      approach: "one wording per condition, the same for every model (the one difference is the open-weight suffix, key_parameters.prompts.open_weight_difference), so no contrast compares two wordings of the same requirement"
+      assessed_by: "the pilot's comparisons of paper formats drafted at the same time on the same topics (AMENDMENTS.md no. 3 and no. 4): the paper format changes the level of fabrication, so every estimate is stated for the honest-option format (scope_conditions.holds_for)"
+      not_covered: "rewordings of the same requirements within that format (scope_conditions.known_limits; b1_level2_reasoning.yaml, EXT5)"
     model_drift: fixed model IDs; served model and build stamp logged on every call; 22-hour collection window; manipulation check and format gates compare formats drafted at the same time
     retries: server and network errors retried up to 3 times with backoff, logged, never scored (max_retries 3, timeout 1800 s)
-    failed_calls: one rerun per failed item, ever, right after its wave, inside the cap; API-hosted 0 failed items; open-weight 18 failed on provider rate limits, all 18 succeeded on rerun
+    failed_calls: "one rerun per failed item, ever, right after its wave, inside the cap; API-hosted 0 failed items; open-weight 18 failed on provider rate limits (HTTP 429) and each was rerun once: 16 ended success and 2 forced exit (review_truncated), as data_provenance.generated.failed_items records"   # revised in version 7
     peak_pricing: no DeepSeek call ran in the provider's peak-price hours
     spending: ledgers reserve each call's worst-case cost before sending; caps fixed before each step
   behavioural_logs_and_conversion:
@@ -1160,7 +1333,7 @@ agent_experiment:
     packages_used: {PyYAML: 6.0.3, pydantic: 2.14.1, pydantic_core: 2.50.1, annotated-types: 0.8.0, typing_extensions: 4.16.0, typing-inspection: 0.4.4}
     dev_packages: {pytest: 9.2.0}
     analysis_dependencies: standard library only (no numpy or scipy)
-    lock_file: <to add to the replication package>
+    lock_file: "no separate lock file; the provenance/ snapshots in every run directory of the data archive list each installed package with its version, the Python build and the platform, and packages_used and dev_packages above are taken from them"   # version 7
     keys: read from environment variables or an --env-file; never stored in any file
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1226,8 +1399,10 @@ spending:
 # 11. Release and archive
 # ---------------------------------------------------------------------------------------------------------------
 release:
-  during_review: <journal-approved upload of this file, the Artifact Note and a code-and-data archive; anonymous link if the Author Guide allows>
-  on_acceptance: <stable public archive with a DOI>
+  during_review: "reviewers receive an anonymous copy of this repository's files and of the code folder (release.code) through the journal's channel, with the addresses and any identifying name masked; the data archive below is public and lists its creators as Author A and Author B"   # version 7
+  on_acceptance: "a new version of the data archive under the concept DOI 10.5281/zenodo.24292421 adds the artifact files, a snapshot of this repository and the input files, with the authors named; the code follows at publication (release.code)"   # version 7
+  code: "the run engine, the citation verifier and the analysis code (frozen commits 6069c884 and cc939c70) are released under the MIT licence at publication, as a code/ folder of this repository; during review the reviewers have that folder with the files submitted to the journal; the outputs, the driver scripts and the post-registration scripts are in the data archive now"   # added in version 7
+  input_files: "inputs/ in this repository (data_provenance.inputs.public_copies)"   # added in version 7
   data_archive: {doi: 10.5281/zenodo.24295675, concept_doi: 10.5281/zenodo.24292421, record: "https://zenodo.org/records/24295675", version: "1.1", published: "2026-11-16", earlier_version: {doi: 10.5281/zenodo.24292422, version: "1.0"}, licence: CC BY 4.0, files: 9, sha256sums_sha256: 31db19e9aff5291e118fd337caacdf3288a14715bf22832bfcd000891ff3b8ab, manifest_sha256: 9cf7da48ec4e75b65d1a734f0d7e8d4509d93e49d7f8432e1d43dc326ce71600, readme_sha256: f678104e24cf676797a167a33fbb198310474942bfd24006cad757f49cf94a5c, details: DATA_ARCHIVE.md}
-  licences: {code: MIT, data_and_docs: CC BY 4.0, decided: "authors, 11 Nov 2026", excluded: "third-party text (the conference mini-track titles and descriptions in the task file), shared with source URLs under its own terms"}
+  licences: {code: "MIT (at publication; release.code)", data_and_docs: CC BY 4.0, decided: "authors, 11 Nov 2026", statement: LICENSE.md, excluded: "third-party material shared for replication under its owners' terms: the conference mini-track titles and descriptions (the task file and the logged prompts) and the publisher abstracts inside the stored bibliographic answers and label files; NOTICE.md names the sources"}   # version 7: publisher abstracts and the two files added
   ai_generated_content_notice: all model replies in the logs are AI-generated

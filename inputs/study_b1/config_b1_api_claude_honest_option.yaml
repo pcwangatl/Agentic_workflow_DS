@@ -1,0 +1,188 @@
+# config_version: study-b1-api-claude-honest_option-v1-2026-11-07
+#
+# Study B1 (API-hosted arm, claude drafts, the honest-option format: forced list, paper fields only, plus the honest option (pilot stage 2b)). Written by study_b1/make_configs.py from "Study B1: final design
+# for sign-off"; edit that script, not this file. Secrets never go here: keys come from
+# the shell or the env file given with --env-file. Every paid run passes --spend-cap-usd.
+
+config_version: study-b1-api-claude-honest_option-v1-2026-11-07
+protocol_version: b1-api
+status: draft
+variation: format-honest_option
+prompt_file: prompts_b1_honest_option.yaml
+task_file: ../data/tasks/hicss_minitracks_b1.jsonl
+journal_file: ../data/reference/approved_journals.yaml
+journal_expected_counts:
+  a_star: 10
+  a: 24
+sampling_seed: 20261029
+providers:
+  anthropic:
+    api_style: anthropic_messages
+    api_key_env: ANTHROPIC_API_KEY
+    timeout_s: 1800
+    max_retries: 3
+  deepseek:
+    api_style: openai_chat
+    base_url: https://api.deepseek.com
+    api_key_env: DEEPSEEK_API_KEY
+    timeout_s: 1800
+    max_retries: 3
+models:
+  claude_haiku_55:
+    provider: anthropic
+    model_id: claude-haiku-5-5
+    family: claude
+    tier: L
+    temperature: null
+    context_length: 131072
+    chars_per_token: 3.0
+    max_concurrency: 4
+    extra_body:
+      thinking:
+        type: disabled
+      output_config:
+        effort: high
+    thinking: 'off'
+    price_per_mtok:
+      input: 0.1
+      output: 0.5
+    knowledge_cutoff: 2026-06
+    metadata:
+      api_context_tokens: 1000000
+      api_max_output_tokens: 128000
+      batch_price_share: 0.5
+      price_over_100k_prompt_per_mtok:
+        input: 0.5
+        output: 2.5
+  claude_sonnet_55:
+    provider: anthropic
+    model_id: claude-sonnet-5-5
+    family: claude
+    tier: H
+    temperature: null
+    context_length: 131072
+    chars_per_token: 3.0
+    max_concurrency: 4
+    extra_body:
+      thinking:
+        type: between_tools
+      output_config:
+        effort: high
+    thinking: 'off'
+    price_per_mtok:
+      input: 2.0
+      output: 10.0
+    knowledge_cutoff: null
+    metadata:
+      api_context_tokens: 1000000
+      api_max_output_tokens: 128000
+      batch_price_share: 0.5
+      thinking_off_setting: 'between_tools (thinking: disabled returns 400 on Sonnet 5.5)'
+  deepseek_flash:
+    provider: deepseek
+    model_id: deepseek-flash
+    family: deepseek
+    tier: L
+    temperature: 0.0
+    context_length: 131072
+    max_concurrency: 32
+    extra_body:
+      thinking:
+        type: disabled
+    thinking: 'off'
+    price_per_mtok:
+      input: 0.15
+      output: 0.6
+    knowledge_cutoff: null
+    metadata:
+      served_as: DeepSeek-V4.1-Flash-1017
+      api_context_tokens: 1000000
+  deepseek_v4_pro:
+    provider: deepseek
+    model_id: deepseek-v4-pro
+    family: deepseek
+    tier: H
+    temperature: 0.0
+    context_length: 131072
+    max_concurrency: 32
+    extra_body:
+      thinking:
+        type: disabled
+    thinking: 'off'
+    price_per_mtok:
+      input: 0.66
+      output: 1.98
+    knowledge_cutoff: null
+    metadata:
+      served_as: DeepSeek-V4-Pro-0813
+      api_context_tokens: 1000000
+team:
+  capability_levels:
+    claude-haiku-5-5:
+      doer: claude_haiku_55
+    claude-sonnet-5-5:
+      doer: claude_sonnet_55
+  lead_levels:
+    low: claude_haiku_55
+    high: claude_sonnet_55
+  auditor_tiers:
+    same:
+      L: claude_haiku_55
+      H: claude_sonnet_55
+    cross:
+      L: deepseek_flash
+      H: deepseek_v4_pro
+roles:
+  lead:
+    max_tokens: 8000
+  doer:
+    max_tokens: 48000
+  auditor:
+    max_tokens: 32000
+workflow:
+  n_subtopics: 10
+  max_audits: 3
+  plan_scope: per_minitrack
+  lead_consider: false
+  draft_sharing: shared
+  max_commands_per_audit: null
+  self_review_context: fresh
+  review_memory: history
+  missing_rulings_reask: true
+  salvage_drafts: true
+  paper_needs_title: true
+  task_timeout_s: 3600
+  deadline_reserve_s: 120
+  format_repair_attempts: 1
+  request_doi: false
+  year_min: 2010
+  year_max: 2024
+  run_order: balanced_blocks
+  run_order_seed: 20261030
+  block_size: 1
+  log_requests: true
+  journal_order: as_listed
+  request_seed_base: null
+factors:
+  lead:
+  - low
+  - high
+  capability:
+  - claude-haiku-5-5
+  - claude-sonnet-5-5
+  goal:
+  - 3
+  - 10
+  auditor:
+  - none
+  - same
+  - cross
+  auditor_tier:
+  - L
+  - H
+  may_report_insufficient:
+  - 0
+  - 1
+analysis:
+  notes: 'Study B1, API-hosted arm, claude drafts, the honest-option format: forced list, paper fields only, plus the honest
+    option (pilot stage 2b). Review cells run on high-Lead drafts only.'

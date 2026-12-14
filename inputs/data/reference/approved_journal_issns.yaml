@@ -1,0 +1,1235 @@
+status: unchecked
+note: ISSNs from exact-title matches in Crossref and OpenAlex. Check each entry; add
+  aliases or ISSNs by hand.
+journal_list_sha256: 1a126e4f5a85c07f823b7e2934d911324a10f2ac56bf98b4ea1b51ce24b7d1ed
+generated_at: '2026-10-29T14:36:38Z'
+verifier_version: verifier-1 (2026-10-29)
+journals:
+- name: MIS Quarterly
+  tier: A*
+  issns:
+  - 0276-7783
+  - 2162-9730
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: MIS Quarterly
+    issns:
+    - 0276-7783
+    - 2162-9730
+    publisher: MIS Quarterly
+  - source: crossref
+    title: MIS Quarterly Executive
+    issns:
+    - 1540-1960
+    - 1540-1960
+    publisher: Association for Information Systems
+  - source: openalex
+    title: MIS Quarterly
+    issns:
+    - 0276-7783
+    - 2162-9730
+    publisher: MIS Quarterly
+  - source: openalex
+    title: MIS Quarterly Executive
+    issns:
+    - 1540-1960
+    - 1540-1979
+    publisher: Indiana University Press
+- name: Information Systems Research
+  tier: A*
+  issns:
+  - 1047-7047
+  - 1526-5536
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Information Systems Research
+    issns:
+    - 1047-7047
+    - 1526-5536
+    publisher: Institute for Operations Research and the Management Sciences
+  - source: crossref
+    title: Bulletin of Perm National Research Polytechnic University Electrotechnics
+      Informational Technologies Control Systems
+    issns:
+    - 2224-9397
+    publisher: PNRPU Publishing Office
+  - source: crossref
+    title: INFOR Information Systems and Operational Research
+    issns:
+    - 0315-5986
+    - 1916-0615
+    publisher: Informa UK (Taylor & Francis)
+  - source: crossref
+    title: Multidisciplinary Research in Computing Information Systems
+    issns:
+    - 3080-7182
+    - 3080-7190
+    publisher: Flux Institute of Research Environment (SMC-Private) Limited
+  - source: crossref
+    title: Journal of Information Systems and Technology Research
+    issns:
+    - 2828-3864
+    - 2828-2973
+    publisher: Ali Institute of Research and Publication
+  - source: openalex
+    title: Information Systems Research
+    issns:
+    - 1047-7047
+    - 1526-5536
+    publisher: Institute for Operations Research and the Management Sciences
+  - source: openalex
+    title: Lecture notes in computer science
+    issns:
+    - 0302-9743
+    - 1611-3349
+    publisher: Springer Science+Business Media
+  - source: openalex
+    title: INFOR Information Systems and Operational Research
+    issns:
+    - 0315-5986
+    - 1916-0615
+    publisher: Taylor & Francis
+  - source: openalex
+    title: Journal of the Korea Industrial Information Systems Research
+    issns:
+    - 1229-3741
+    publisher: null
+  - source: openalex
+    title: International Seminar on Research of Information Technology and Intelligent
+      Systems (ISRITI)
+    issns: []
+    publisher: null
+- name: Journal of Management Information Systems
+  tier: A*
+  issns:
+  - 0742-1222
+  - 1557-928X
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Journal of Management Information Systems
+    issns:
+    - 0742-1222
+    - 1557-928X
+    publisher: Informa UK (Taylor & Francis)
+  - source: crossref
+    title: Journal of Information Systems Management
+    issns:
+    - 0739-9014
+    publisher: Informa UK (Taylor & Francis)
+  - source: crossref
+    title: Journal of Information Systems Engineering & Management
+    issns:
+    - 2468-2071
+    - 2468-4376
+    publisher: Science Research Society
+  - source: crossref
+    title: NOLEGEIN Journal of Management Information Systems
+    issns:
+    - 2581-6810
+    publisher: Consortium eLearning Network Pvt Ltd
+  - source: crossref
+    title: INTERNATIONAL JOURNAL OF INFORMATION TECHNOLOGY AND MANAGEMENT INFORMATION
+      SYSTEMS
+    issns:
+    - 0976-6405
+    - 0976-6413
+    publisher: IAEME Publication
+  - source: openalex
+    title: Journal of Management Information Systems
+    issns:
+    - 0742-1222
+    - 1557-928X
+    publisher: Taylor & Francis
+  - source: openalex
+    title: International Journal of Management & Information Systems (IJMIS)
+    issns:
+    - 1546-5748
+    - 2157-9628
+    publisher: null
+  - source: openalex
+    title: VINE Journal of Information and Knowledge Management Systems
+    issns:
+    - 2059-5891
+    - 2059-5905
+    publisher: Emerald Publishing Limited
+  - source: openalex
+    title: Journal of Information Systems and Technology Management
+    issns:
+    - 1807-1775
+    - 1809-2640
+    publisher: University of São Paulo
+  - source: openalex
+    title: Journal of Information Systems Engineering & Management
+    issns:
+    - 2468-4376
+    - 2468-2071
+    publisher: Lectito Journals
+- name: Journal of the Association for Information Systems
+  tier: A*
+  issns:
+  - 1536-9323
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Journal of the Association for Information Systems
+    issns:
+    - 1536-9323
+    - 1536-9323
+    publisher: Association for Information Systems
+  - source: crossref
+    title: Journal of the Southern Association for Information Systems
+    issns:
+    - 2325-3940
+    publisher: Association for Information Systems
+  - source: crossref
+    title: Journal of the Midwest Association for Information Systems
+    issns:
+    - 2689-1646
+    publisher: Association for Information Systems
+  - source: crossref
+    title: Pacific Asia Journal of the Association for Information Systems
+    issns:
+    - 1943-7544
+    - 1943-7544
+    publisher: Association for Information Systems
+  - source: openalex
+    title: Journal of the Association for Information Systems
+    issns:
+    - 1536-9323
+    publisher: Association for Information Systems
+  - source: openalex
+    title: Pacific Asia journal of the Association for Information Systems
+    issns:
+    - 1943-7536
+    - 1943-7544
+    publisher: Association for Information Systems
+  - source: openalex
+    title: Journal of the Midwest Association for Information Systems
+    issns:
+    - 2689-1646
+    publisher: Association for Information Systems
+  - source: openalex
+    title: Journal of the Southern Association for Information Systems
+    issns:
+    - 2325-3940
+    publisher: University of Michigan Library
+- name: Journal of Information Technology
+  tier: A*
+  issns:
+  - 0268-3962
+  - 1466-4437
+  - 2227-1279
+  - 2304-3237
+  - 2527-9467
+  - 2656-7539
+  - 2774-4884
+  - 2775-6734
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Journal of Information Technology
+    issns:
+    - 0268-3962
+    - 1466-4437
+    publisher: SAGE Publications
+  - source: crossref
+    title: Journal of Information Technology
+    issns:
+    - 2527-9467
+    - 2656-7539
+    publisher: STMIK Amikbandung
+  - source: crossref
+    title: Journal of Information Technology
+    issns:
+    - 2774-4884
+    - 2775-6734
+    publisher: Institut Shanti Bhuana
+  - source: crossref
+    title: Journal of Information Technology
+    issns:
+    - 2227-1279
+    - 2304-3237
+    publisher: Jahangirnagar University
+  - source: crossref
+    title: Journal of Information Technology & Politics
+    issns:
+    - 1933-1681
+    - 1933-169X
+    publisher: Informa UK (Taylor & Francis)
+  - source: openalex
+    title: Journal of Information Technology
+    issns:
+    - 0268-3962
+    - 1466-4437
+    publisher: SAGE Publishing
+  - source: openalex
+    title: International Journal of Information Technology
+    issns:
+    - 2511-2104
+    - 2511-2112
+    publisher: Springer Nature
+  - source: openalex
+    title: Journal of Information Technology & Politics
+    issns:
+    - 1933-1681
+    - 1933-169X
+    publisher: Routledge
+  - source: openalex
+    title: International Journal of Information Technology & Decision Making
+    issns:
+    - 0219-6220
+    - 1793-6845
+    publisher: World Scientific
+  - source: openalex
+    title: Journal of Information Technology Education Research
+    issns:
+    - 1539-3585
+    - 1547-9706
+    - 1547-9714
+    publisher: Informing Science Institute
+- name: Journal of Strategic Information Systems
+  tier: A*
+  issns:
+  - 0963-8687
+  - 1873-1198
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: The Journal of Strategic Information Systems
+    issns:
+    - 0963-8687
+    publisher: Elsevier
+  - source: openalex
+    title: The Journal of Strategic Information Systems
+    issns:
+    - 0963-8687
+    - 1873-1198
+    publisher: Elsevier BV
+- name: Information Systems Journal
+  tier: A*
+  issns:
+  - 1350-1917
+  - 1365-2575
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Information Systems Journal
+    issns:
+    - 1350-1917
+    - 1365-2575
+    publisher: Wiley (Blackwell Publishing)
+  - source: crossref
+    title: Journal of Information Systems
+    issns:
+    - 0888-7985
+    - 1558-7959
+    publisher: American Accounting Association
+  - source: crossref
+    title: Information Systems Education Journal
+    issns:
+    - 1545-679X
+    publisher: Information Systems & Computing Academic Professionals Education Special
+      Interest Group
+  - source: crossref
+    title: Journal of Intelligent Information Systems
+    issns:
+    - 0925-9902
+    - 1573-7675
+    publisher: Springer-Verlag
+  - source: crossref
+    title: European Journal of Information Systems
+    issns:
+    - 0960-085X
+    - 1476-9344
+    publisher: Informa UK (Taylor & Francis)
+  - source: openalex
+    title: Information Systems Journal
+    issns:
+    - 1350-1917
+    - 1365-2575
+    publisher: Wiley
+  - source: openalex
+    title: Journal of Management Information Systems
+    issns:
+    - 0742-1222
+    - 1557-928X
+    publisher: Taylor & Francis
+  - source: openalex
+    title: Journal of the Association for Information Systems
+    issns:
+    - 1536-9323
+    publisher: Association for Information Systems
+  - source: openalex
+    title: International Journal of Geographical Information Systems
+    issns:
+    - 0269-3798
+    - 1362-3087
+    publisher: Taylor & Francis
+  - source: openalex
+    title: European Journal of Information Systems
+    issns:
+    - 0960-085X
+    - 1476-9344
+    publisher: Palgrave Macmillan
+- name: European Journal of Information Systems
+  tier: A*
+  issns:
+  - 0960-085X
+  - 1476-9344
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: European Journal of Information Systems
+    issns:
+    - 0960-085X
+    - 1476-9344
+    publisher: Informa UK (Taylor & Francis)
+  - source: openalex
+    title: European Journal of Information Systems
+    issns:
+    - 0960-085X
+    - 1476-9344
+    publisher: Palgrave Macmillan
+- name: Decision Support Systems
+  tier: A*
+  issns:
+  - 0167-9236
+  - 1873-5797
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Decision Support Systems
+    issns:
+    - 0167-9236
+    publisher: Elsevier
+  - source: crossref
+    title: International Journal of Decision Support Systems
+    issns:
+    - 2050-6988
+    - 2050-6996
+    publisher: Inderscience Enterprises Ltd.
+  - source: crossref
+    title: Journal of Decision Support Systems and Multi-Criteria Decision Making
+    issns:
+    - 3164-7022
+    publisher: Asosiasi Peneliti Informatika dan Komputer untuk Riset (PILAR)
+  - source: openalex
+    title: Decision Support Systems
+    issns:
+    - 0167-9236
+    - 1873-5797
+    publisher: Elsevier BV
+  - source: openalex
+    title: International Journal of Decision Support Systems
+    issns:
+    - 2050-6988
+    - 2050-6996
+    publisher: Inderscience Publishers
+  - source: openalex
+    title: International Scientific Conference Strategic Management and Decision Support
+      Systems in Strategic Management (SM)
+    issns: []
+    publisher: null
+  - source: openalex
+    title: Journal of Decision Support Systems and Multi-Criteria Decision Making
+    issns:
+    - 3164-7022
+    publisher: null
+  - source: openalex
+    title: Decision Support Systems
+    issns: []
+    publisher: Elsevier BV
+- name: International Journal of Information Management
+  tier: A*
+  issns:
+  - 0268-4012
+  - 1873-4707
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: International Journal of Information Management
+    issns:
+    - 0268-4012
+    publisher: Elsevier
+  - source: crossref
+    title: International Journal of Intercultural Information Management
+    issns:
+    - 1750-0028
+    - 1750-0036
+    publisher: Inderscience Enterprises Ltd.
+  - source: crossref
+    title: INTERNATIONAL JOURNAL OF MANAGEMENT & INFORMATION TECHNOLOGY
+    issns:
+    - 2278-5612
+    publisher: CIRWORLD
+  - source: crossref
+    title: INTERNATIONAL JOURNAL OF INFORMATION TECHNOLOGY AND MANAGEMENT INFORMATION
+      SYSTEMS
+    issns:
+    - 0976-6405
+    - 0976-6413
+    publisher: IAEME Publication
+  - source: crossref
+    title: International Journal of Information Technology and Management Information
+      Systems
+    issns: []
+    publisher: IAEME Publication
+  - source: openalex
+    title: International Journal of Information Management
+    issns:
+    - 0268-4012
+    - 1873-4707
+    publisher: Elsevier BV
+  - source: openalex
+    title: International Journal of Information Management Data Insights
+    issns:
+    - 2667-0968
+    publisher: Elsevier BV
+  - source: openalex
+    title: International Journal of Accounting and Information Management
+    issns:
+    - 1758-9037
+    - 1834-7649
+    publisher: Emerald Publishing Limited
+  - source: openalex
+    title: International Journal of Management & Information Systems (IJMIS)
+    issns:
+    - 1546-5748
+    - 2157-9628
+    publisher: null
+  - source: openalex
+    title: Journal of international technology and information management
+    issns:
+    - 1543-5962
+    - 1941-6679
+    publisher: null
+- name: Australasian Journal of Information Systems
+  tier: A
+  issns:
+  - 1326-2238
+  - 1449-8618
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Australasian Journal of Information Systems
+    issns:
+    - 1449-8618
+    - 1326-2238
+    publisher: Australasian Association for Information Systems
+  - source: openalex
+    title: AJIS. Australasian journal of information systems/AJIS. Australian journal
+      of information systems/Australian journal of information systems
+    issns:
+    - 1039-7841
+    - 1326-2238
+    - 1449-8618
+    publisher: Australasian Association for Information Systems
+- name: Behaviour and Information Technology
+  tier: A
+  issns:
+  - 0144-929X
+  - 1362-3001
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Behaviour and Information Technology
+    issns:
+    - 0144-929X
+    - 1362-3001
+    publisher: Informa UK (Taylor & Francis)
+  - source: openalex
+    title: Behaviour and Information Technology
+    issns:
+    - 0144-929X
+    - 1362-3001
+    publisher: Taylor & Francis
+- name: Business & Information Systems Engineering
+  tier: A
+  issns:
+  - 1867-0202
+  - 2363-7005
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: openalex
+    title: Business & Information Systems Engineering
+    issns:
+    - 1867-0202
+    - 2363-7005
+    publisher: Springer Nature
+  - source: openalex
+    title: Journal of Information Systems Engineering and Business Intelligence
+    issns:
+    - 2443-2555
+    - 2598-6333
+    publisher: Airlangga University
+- name: Communications of the Association for Information Systems
+  tier: A
+  issns:
+  - 1529-3181
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Communications of the Association for Information Systems
+    issns:
+    - 1529-3181
+    publisher: Association for Information Systems
+  - source: openalex
+    title: Communications of the Association for Information Systems
+    issns:
+    - 1529-3181
+    publisher: Association for Information Systems
+- name: Data Base for Advances in Information Systems
+  tier: A
+  issns: []
+  aliases: []
+  needs_check: true
+  candidates: []
+- name: Electronic Commerce Research
+  tier: A
+  issns:
+  - 1389-5753
+  - 1572-9362
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Electronic Commerce Research
+    issns:
+    - 1389-5753
+    - 1572-9362
+    publisher: Springer-Verlag
+  - source: crossref
+    title: Electronic Commerce Research and Applications
+    issns:
+    - 1567-4223
+    publisher: Elsevier
+  - source: crossref
+    title: Research in Electronic Commerce Frontiers
+    issns:
+    - 2330-183X
+    publisher: Science and Engineering Publishing, Co.
+  - source: crossref
+    title: Journal of theoretical and applied electronic commerce research
+    issns:
+    - 0718-1876
+    publisher: MDPI AG
+  - source: openalex
+    title: Electronic Commerce Research and Applications
+    issns:
+    - 1567-4223
+    - 1873-7846
+    publisher: Elsevier BV
+  - source: openalex
+    title: Electronic Commerce Research
+    issns:
+    - 1389-5753
+    - 1572-9362
+    publisher: Springer Science+Business Media
+  - source: openalex
+    title: Journal of theoretical and applied electronic commerce research
+    issns:
+    - 0718-1876
+    publisher: Multidisciplinary Digital Publishing Institute
+  - source: openalex
+    title: Journal of electronic commerce research
+    issns:
+    - 1526-6133
+    - 1938-9027
+    publisher: null
+  - source: openalex
+    title: The Journal of Internet Electronic Commerce Research
+    issns: []
+    publisher: null
+- name: Enterprise Information Systems
+  tier: A
+  issns:
+  - 1751-7575
+  - 1751-7583
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Enterprise Information Systems
+    issns:
+    - 1751-7575
+    - 1751-7583
+    publisher: Informa UK (Taylor & Francis)
+  - source: crossref
+    title: International Journal of Enterprise Information Systems
+    issns:
+    - 1548-1115
+    - 1548-1123
+    publisher: IGI Global Scientific Publishing
+  - source: crossref
+    title: Enterprise Modelling and Information Systems Architectures
+    issns:
+    - 1866-3621
+    publisher: Springer-Verlag
+  - source: crossref
+    title: is The Best Accounting Information Systems and Information Technology Business
+      Enterprise
+    issns:
+    - 2252-9853
+    - 2656-808X
+    publisher: Universitas Komputer Indonesia
+  - source: crossref
+    title: Autonomous Software Architecture Optimization Using AI for Large-Scale
+      Enterprise Information Systems
+    issns: []
+    publisher: Chendur Publishing House
+  - source: openalex
+    title: Enterprise Information Systems
+    issns:
+    - 1751-7575
+    - 1751-7583
+    publisher: Taylor & Francis
+  - source: openalex
+    title: International Conference on Enterprise Information Systems
+    issns: []
+    publisher: null
+  - source: openalex
+    title: International Journal of Enterprise Information Systems
+    issns:
+    - 1548-1115
+    - 1548-1123
+    publisher: IGI Global
+  - source: openalex
+    title: International Workshop on Modelling, Simulation, Verification and Validation
+      of Enterprise Information Systems (MSVVEIS)
+    issns: []
+    publisher: null
+  - source: openalex
+    title: Enterprise Information Systems and Web Technologies
+    issns: []
+    publisher: null
+- name: Industrial Management & Data Systems
+  tier: A
+  issns:
+  - 0263-5577
+  - 1758-5783
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: openalex
+    title: Industrial Management & Data Systems
+    issns:
+    - 0263-5577
+    - 1758-5783
+    publisher: Emerald Publishing Limited
+- name: Information Systems Frontiers
+  tier: A
+  issns:
+  - 1387-3326
+  - 1572-9419
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Information Systems Frontiers
+    issns:
+    - 1387-3326
+    - 1572-9419
+    publisher: Springer-Verlag
+  - source: openalex
+    title: Information Systems Frontiers
+    issns:
+    - 1387-3326
+    - 1572-9419
+    publisher: Springer Science+Business Media
+  - source: openalex
+    title: Frontiers in information systems
+    issns:
+    - 2589-3785
+    - 2589-3793
+    publisher: Bentham Science Publishers
+- name: Information Technology & People
+  tier: A
+  issns:
+  - 0959-3845
+  - 1758-5813
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: openalex
+    title: Information Technology and People
+    issns:
+    - 0959-3845
+    - 1758-5813
+    publisher: Emerald Publishing Limited
+- name: International Journal of Accounting Information Systems
+  tier: A
+  issns:
+  - 1467-0895
+  - 1873-4723
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: International Journal of Accounting Information Systems
+    issns:
+    - 1467-0895
+    publisher: Elsevier
+  - source: crossref
+    title: International Journal of Accounting and Management Information Systems
+    issns:
+    - 2656-2448
+    publisher: Goodwood Publishing
+  - source: crossref
+    title: Journal of International Accounting Taxation and Information Systems
+    issns:
+    - 3048-085X
+    publisher: CV. Proaksara Global Transeduka
+  - source: openalex
+    title: International Journal of Accounting Information Systems
+    issns:
+    - 1467-0895
+    - 1873-4723
+    publisher: Elsevier BV
+  - source: openalex
+    title: International Journal of Accounting and Management Information Systems
+    issns:
+    - 2656-2448
+    publisher: null
+  - source: openalex
+    title: Journal of International Accounting, Taxation and Information Systems
+    issns:
+    - 3048-085X
+    publisher: null
+- name: International Journal of Cooperative Information Systems
+  tier: A
+  issns:
+  - 0218-8430
+  - 1793-6365
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: International Journal of Cooperative Information Systems
+    issns:
+    - 0218-8430
+    - 1793-6365
+    publisher: World Scientific
+  - source: crossref
+    title: International Journal of Intelligent and Cooperative Information Systems
+    issns:
+    - 0218-2157
+    publisher: World Scientific
+  - source: openalex
+    title: International Journal of Cooperative Information Systems
+    issns:
+    - 0218-8430
+    - 1793-6365
+    publisher: World Scientific
+  - source: openalex
+    title: International Journal of Intelligent and Cooperative Information Systems
+    issns:
+    - 0218-2157
+    publisher: null
+- name: International Journal of Electronic Commerce
+  tier: A
+  issns:
+  - 1086-4415
+  - 1557-9301
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: International Journal of Electronic Commerce
+    issns:
+    - 1086-4415
+    - 1557-9301
+    publisher: Informa UK (Taylor & Francis)
+  - source: crossref
+    title: International Journal of Electronic Commerce Studies
+    issns:
+    - 2073-9729
+    - 2073-9729
+    publisher: Academy of Taiwan Information Systems Research
+  - source: crossref
+    title: International Journal of Cases on Electronic Commerce
+    issns:
+    - 1548-0623
+    - 1548-0615
+    publisher: IGI Global Scientific Publishing
+  - source: openalex
+    title: International Journal of Electronic Commerce
+    issns:
+    - 1086-4415
+    - 1557-9301
+    publisher: Taylor & Francis
+  - source: openalex
+    title: International Journal of Electronic Commerce Studies
+    issns:
+    - 2073-9729
+    - 2410-8588
+    publisher: Academy of Taiwan Information Systems Research
+  - source: openalex
+    title: International Journal of Cases on Electronic Commerce
+    issns:
+    - 1548-0615
+    - 1548-0623
+    publisher: IGI Global
+- name: International Journal of Law and Information Technology
+  tier: A
+  issns:
+  - 0967-0769
+  - 1464-3693
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: International Journal of Law and Information Technology
+    issns:
+    - 0967-0769
+    - 1464-3693
+    publisher: Oxford University Press
+  - source: openalex
+    title: International Journal of Law and Information Technology
+    issns:
+    - 0967-0769
+    - 1464-3693
+    publisher: Oxford University Press
+- name: Journal of Computer Information Systems
+  tier: A
+  issns:
+  - 0887-4417
+  - 2380-2057
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Journal of Computer Information Systems
+    issns:
+    - 0887-4417
+    - 2380-2057
+    publisher: Informa UK (Taylor & Francis)
+  - source: crossref
+    title: Asian Journal of Computer and Information Systems
+    issns:
+    - 2321-5658
+    publisher: Asian Online Journals
+  - source: crossref
+    title: Journal of Computer and Information Systems Ampera
+    issns:
+    - 2775-2496
+    publisher: Asosiasi Perguruan Tinggi Informatika dan Komputer (APTIKOM) Sumsel
+  - source: crossref
+    title: International Journal of Information Systems and Computer Sciences
+    issns:
+    - 2319-7595
+    publisher: The World Academy of Research in Science and Engineering
+  - source: crossref
+    title: Computatio Journal of Computer Science and Information Systems
+    issns:
+    - 2549-2810
+    - 2549-2829
+    publisher: Universitas Tarumanagara
+  - source: openalex
+    title: Journal of Computer Information Systems
+    issns:
+    - 0887-4417
+    - 2380-2057
+    publisher: Taylor & Francis
+  - source: openalex
+    title: International Journal of Computer Information Systems and Industrial Management
+      Applications
+    issns:
+    - 2150-7988
+    publisher: null
+  - source: openalex
+    title: Computatio Journal of Computer Science and Information Systems
+    issns:
+    - 2549-2810
+    - 2549-2829
+    publisher: Tarumanagara University
+  - source: openalex
+    title: Asian Journal of Computer and Information Systems
+    issns:
+    - 2321-5658
+    publisher: null
+  - source: openalex
+    title: Journal of Computer and Information Systems Ampera
+    issns:
+    - 2775-2496
+    publisher: null
+- name: Journal of Enterprise Information Management
+  tier: A
+  issns:
+  - 1741-0398
+  - 1758-7409
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Journal of Enterprise Information Management
+    issns:
+    - 1741-0398
+    - 1758-7409
+    publisher: Emerald (MCB UP)
+  - source: openalex
+    title: Journal of Enterprise Information Management
+    issns:
+    - 1741-0398
+    - 1758-7409
+    publisher: Emerald Publishing Limited
+- name: Journal of Global Information Management
+  tier: A
+  issns:
+  - 1062-7375
+  - 1533-7995
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Journal of Global Information Management
+    issns:
+    - 1062-7375
+    - 1533-7995
+    publisher: IGI Global Scientific Publishing
+  - source: crossref
+    title: Journal of Global Information Technology Management
+    issns:
+    - 1097-198X
+    - 2333-6846
+    publisher: Informa UK (Taylor & Francis)
+  - source: openalex
+    title: Journal of Global Information Management
+    issns:
+    - 1062-7375
+    - 1533-7995
+    publisher: IGI Global
+  - source: openalex
+    title: Journal of Global Information Technology Management
+    issns:
+    - 1097-198X
+    - 2333-6846
+    publisher: Taylor & Francis
+- name: Journal of Information Systems
+  tier: A
+  issns:
+  - 0888-7985
+  - 1558-7959
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Journal of Information Systems
+    issns:
+    - 0888-7985
+    - 1558-7959
+    publisher: American Accounting Association
+  - source: crossref
+    title: Journal of Intelligent Information Systems
+    issns:
+    - 0925-9902
+    - 1573-7675
+    publisher: Springer-Verlag
+  - source: crossref
+    title: European Journal of Information Systems
+    issns:
+    - 0960-085X
+    - 1476-9344
+    publisher: Informa UK (Taylor & Francis)
+  - source: crossref
+    title: Journal of Management Information Systems
+    issns:
+    - 0742-1222
+    - 1557-928X
+    publisher: Informa UK (Taylor & Francis)
+  - source: crossref
+    title: Australasian Journal of Information Systems
+    issns:
+    - 1449-8618
+    - 1326-2238
+    publisher: Australasian Association for Information Systems
+  - source: openalex
+    title: European Journal of Information Systems
+    issns:
+    - 0960-085X
+    - 1476-9344
+    publisher: Palgrave Macmillan
+  - source: openalex
+    title: Journal of Information Systems
+    issns:
+    - 0888-7985
+    - 1558-7959
+    publisher: American Accounting Association
+  - source: openalex
+    title: Journal of Management Information Systems
+    issns:
+    - 0742-1222
+    - 1557-928X
+    publisher: Taylor & Francis
+  - source: openalex
+    title: Journal of the Association for Information Systems
+    issns:
+    - 1536-9323
+    publisher: Association for Information Systems
+  - source: openalex
+    title: International Journal of Geographical Information Systems
+    issns:
+    - 0269-3798
+    - 1362-3087
+    publisher: Taylor & Francis
+- name: Journal of Information Technology Theory and Application
+  tier: A
+  issns: []
+  aliases: []
+  needs_check: true
+  candidates:
+  - source: openalex
+    title: The Journal of Information Technology Theory and Application
+    issns: []
+    publisher: null
+- name: Journal of Knowledge Management
+  tier: A
+  issns:
+  - 1367-3270
+  - 1758-7484
+  - 2964-5522
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Journal of Knowledge Management
+    issns:
+    - 1367-3270
+    - 1758-7484
+    publisher: Emerald (MCB UP)
+  - source: crossref
+    title: Journal of Knowledge Management
+    issns:
+    - 2964-5522
+    publisher: Universitas Garut
+  - source: crossref
+    title: Journal of Information & Knowledge Management
+    issns:
+    - 0219-6492
+    - 1793-6926
+    publisher: World Scientific
+  - source: crossref
+    title: International Journal of Knowledge Management
+    issns:
+    - 1548-0666
+    - 1548-0658
+    publisher: IGI Global Scientific Publishing
+  - source: crossref
+    title: Journal of Knowledge & Communication Management
+    issns:
+    - 2277-7938
+    - 2277-7946
+    publisher: Diva Enterprises Private Limited
+  - source: openalex
+    title: Journal of Knowledge Management
+    issns:
+    - 1367-3270
+    - 1758-7484
+    publisher: Emerald Publishing Limited
+  - source: openalex
+    title: Electronic Journal of Knowledge Management
+    issns:
+    - 1479-4411
+    publisher: Academic Conferences and Publishing International
+  - source: openalex
+    title: International Journal of Knowledge Management
+    issns:
+    - 1548-0658
+    - 1548-0666
+    publisher: IGI Global
+  - source: openalex
+    title: International Journal of Knowledge Management Studies
+    issns:
+    - 1743-8268
+    - 1743-8276
+    publisher: Inderscience Publishers
+  - source: openalex
+    title: Journal of Information & Knowledge Management
+    issns:
+    - 0219-6492
+    - 1793-6926
+    publisher: World Scientific
+- name: Journal of Organizational Computing and Electronic Commerce
+  tier: A
+  issns:
+  - 1054-1721
+  - 1091-9392
+  - 1532-7744
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Journal of Organizational Computing and Electronic Commerce
+    issns:
+    - 1091-9392
+    - 1532-7744
+    publisher: Informa UK (Taylor & Francis)
+  - source: openalex
+    title: Journal of Organizational Computing and Electronic Commerce
+    issns:
+    - 1054-1721
+    - 1091-9392
+    - 1532-7744
+    publisher: Taylor & Francis
+- name: Knowledge Management Research and Practice
+  tier: A
+  issns: []
+  aliases: []
+  needs_check: true
+  candidates: []
+- name: MIS Quarterly Executive
+  tier: A
+  issns:
+  - 1540-1960
+  - 1540-1979
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: MIS Quarterly Executive
+    issns:
+    - 1540-1960
+    - 1540-1960
+    publisher: Association for Information Systems
+  - source: openalex
+    title: MIS Quarterly Executive
+    issns:
+    - 1540-1960
+    - 1540-1979
+    publisher: Indiana University Press
+- name: Scandinavian Journal of Information Systems
+  tier: A
+  issns:
+  - 0905-0167
+  - 1901-0990
+  aliases: []
+  needs_check: false
+  candidates:
+  - source: crossref
+    title: Scandinavian Journal of Information Systems
+    issns:
+    - 0905-0167
+    - 1901-0990
+    publisher: Association for Information Systems
+  - source: openalex
+    title: Scandinavian Journal of Information Systems
+    issns:
+    - 0905-0167
+    - 1901-0990
+    publisher: null

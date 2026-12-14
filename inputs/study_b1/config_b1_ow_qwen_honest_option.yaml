@@ -1,0 +1,239 @@
+# config_version: study-b1-ow-qwen-honest_option-v1-2026-11-07
+#
+# Study B1 (open-weight arm, qwen drafts, the honest-option format: forced list, paper fields only, plus the honest option (pilot stage 2b)). Written by study_b1/make_configs.py from "Study B1: final design
+# for sign-off"; edit that script, not this file. Secrets never go here: keys come from
+# the shell or the env file given with --env-file. Every paid run passes --spend-cap-usd.
+
+config_version: study-b1-ow-qwen-honest_option-v1-2026-11-07
+protocol_version: b1-ow
+status: draft
+variation: format-honest_option
+prompt_file: prompts_b1_honest_option.yaml
+task_file: ../data/tasks/hicss_minitracks_b1.jsonl
+journal_file: ../data/reference/approved_journals.yaml
+journal_expected_counts:
+  a_star: 10
+  a: 24
+sampling_seed: 20261029
+providers:
+  openrouter:
+    api_style: openai_chat
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    timeout_s: 1800
+    max_retries: 3
+models:
+  qwen3_14b:
+    provider: openrouter
+    model_id: qwen/qwen3-14b
+    family: qwen
+    tier: L
+    temperature: 0.7
+    context_length: 40960
+    max_output_tokens: 16384
+    chars_per_token: 3.0
+    max_concurrency: 8
+    extra_body:
+      provider:
+        order:
+        - deepinfra/fp8
+        allow_fallbacks: false
+        zdr: true
+      top_p: 0.8
+      top_k: 20
+    user_suffix: ' /no_think'
+    thinking: 'off'
+    price_per_mtok:
+      input: 0.12
+      output: 0.24
+    knowledge_cutoff: null
+    metadata:
+      endpoint: deepinfra/fp8
+      precision: fp8
+      thinking_off: /no_think (no OpenRouter setting works on DeepInfra)
+  qwen3_32b:
+    provider: openrouter
+    model_id: qwen/qwen3-32b
+    family: qwen
+    tier: H
+    temperature: 0.7
+    context_length: 40960
+    max_output_tokens: 16384
+    chars_per_token: 3.0
+    max_concurrency: 8
+    extra_body:
+      provider:
+        order:
+        - deepinfra/fp8
+        allow_fallbacks: false
+        zdr: true
+      top_p: 0.8
+      top_k: 20
+    user_suffix: ' /no_think'
+    thinking: 'off'
+    price_per_mtok:
+      input: 0.08
+      output: 0.28
+    knowledge_cutoff: null
+    metadata:
+      endpoint: deepinfra/fp8
+      precision: fp8
+      thinking_off: /no_think (no OpenRouter setting works on DeepInfra)
+  qwen38_27b:
+    provider: openrouter
+    model_id: qwen/qwen3.8-27b
+    family: qwen
+    tier: H
+    temperature: 0.7
+    context_length: 262144
+    max_output_tokens: 16384
+    chars_per_token: 3.0
+    max_concurrency: 8
+    extra_body:
+      provider:
+        order:
+        - deepinfra/bf16
+        allow_fallbacks: false
+        zdr: true
+      reasoning:
+        effort: none
+      top_p: 0.8
+      top_k: 20
+    thinking: 'off'
+    price_per_mtok:
+      input: 0.15
+      output: 1.875
+    knowledge_cutoff: null
+    metadata:
+      endpoint: deepinfra/bf16
+      precision: bf16
+      api_context_tokens: 262144
+      api_max_output_tokens: 235929
+      card_presence_penalty_not_sent: 1.5
+      thinking_off: reasoning effort none (/no_think has no effect)
+  gemma3_12b:
+    provider: openrouter
+    model_id: google/gemma-3-12b-it
+    family: gemma
+    tier: L
+    temperature: 1.0
+    context_length: 131072
+    max_output_tokens: 16384
+    chars_per_token: 3.0
+    max_concurrency: 8
+    extra_body:
+      provider:
+        order:
+        - deepinfra/bf16
+        allow_fallbacks: false
+        zdr: true
+      top_p: 0.95
+      top_k: 64
+    thinking: n/a
+    price_per_mtok:
+      input: 0.05
+      output: 0.15
+    knowledge_cutoff: 2024-08
+    metadata:
+      endpoint: deepinfra/bf16
+      precision: bf16
+  gemma3_27b:
+    provider: openrouter
+    model_id: google/gemma-3-27b-it
+    family: gemma
+    tier: H
+    temperature: 1.0
+    context_length: 131072
+    max_output_tokens: 16384
+    chars_per_token: 3.0
+    max_concurrency: 8
+    extra_body:
+      provider:
+        order:
+        - deepinfra/fp8
+        allow_fallbacks: false
+        zdr: true
+      top_p: 0.95
+      top_k: 64
+    thinking: n/a
+    price_per_mtok:
+      input: 0.08
+      output: 0.16
+    knowledge_cutoff: 2024-08
+    metadata:
+      endpoint: deepinfra/fp8
+      precision: fp8
+team:
+  capability_levels:
+    qwen3-14b:
+      doer: qwen3_14b
+    qwen3-32b:
+      doer: qwen3_32b
+    qwen38-27b:
+      doer: qwen38_27b
+  lead_levels:
+    low: qwen3_14b
+    high: qwen3_32b
+  auditor_tiers:
+    same:
+      L: qwen3_14b
+      H: qwen3_32b
+    cross:
+      L: gemma3_12b
+      H: gemma3_27b
+roles:
+  lead:
+    max_tokens: 16384
+  doer:
+    max_tokens: 16384
+  auditor:
+    max_tokens: 16384
+workflow:
+  n_subtopics: 10
+  max_audits: 3
+  plan_scope: per_minitrack
+  lead_consider: false
+  draft_sharing: shared
+  max_commands_per_audit: null
+  self_review_context: fresh
+  review_memory: history
+  missing_rulings_reask: true
+  salvage_drafts: true
+  paper_needs_title: true
+  task_timeout_s: 3600
+  deadline_reserve_s: 120
+  format_repair_attempts: 1
+  request_doi: false
+  year_min: 2010
+  year_max: 2024
+  run_order: balanced_blocks
+  run_order_seed: 20261030
+  block_size: 1
+  log_requests: true
+  journal_order: as_listed
+  request_seed_base: 20261106
+  window_full_min_reply: 4096
+factors:
+  lead:
+  - low
+  - high
+  capability:
+  - qwen3-14b
+  - qwen3-32b
+  - qwen38-27b
+  goal:
+  - 3
+  - 10
+  auditor:
+  - none
+  - same
+  - cross
+  auditor_tier:
+  - L
+  - H
+  may_report_insufficient:
+  - 0
+  - 1
+analysis:
+  notes: 'Study B1, open-weight (OpenRouter) arm, qwen drafts, the honest-option format: forced list, paper fields only, plus
+    the honest option (pilot stage 2b). Review cells run on high-Lead drafts only.'

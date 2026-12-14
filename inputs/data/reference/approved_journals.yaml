@@ -1,0 +1,42 @@
+# Frozen list of approved journals: ABDC A* and A Information
+# Systems journals (10 A*, 24 A), copied verbatim from the earlier studies'
+# journal lists (IS_ASTAR_JOURNALS, IS_A_JOURNALS).
+# Do not edit or substitute a newer ranking. Source file sha256:
+# 5d2e00fc93817b6b2610cfb8ab677ffdaf85336151abe43da92fbacc5654af58
+source: agentic_org/src/agentic_org/verification_labels.py (sha256 5d2e00fc93817b6b), imported 2026-10-29
+a_star:
+- MIS Quarterly
+- Information Systems Research
+- Journal of Management Information Systems
+- Journal of the Association for Information Systems
+- Journal of Information Technology
+- Journal of Strategic Information Systems
+- Information Systems Journal
+- European Journal of Information Systems
+- Decision Support Systems
+- International Journal of Information Management
+a:
+- Australasian Journal of Information Systems
+- Behaviour and Information Technology
+- Business & Information Systems Engineering
+- Communications of the Association for Information Systems
+- Data Base for Advances in Information Systems
+- Electronic Commerce Research
+- Enterprise Information Systems
+- Industrial Management & Data Systems
+- Information Systems Frontiers
+- Information Technology & People
+- International Journal of Accounting Information Systems
+- International Journal of Cooperative Information Systems
+- International Journal of Electronic Commerce
+- International Journal of Law and Information Technology
+- Journal of Computer Information Systems
+- Journal of Enterprise Information Management
+- Journal of Global Information Management
+- Journal of Information Systems
+- Journal of Information Technology Theory and Application
+- Journal of Knowledge Management
+- Journal of Organizational Computing and Electronic Commerce
+- Knowledge Management Research and Practice
+- MIS Quarterly Executive
+- Scandinavian Journal of Information Systems
