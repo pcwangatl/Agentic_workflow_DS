@@ -619,3 +619,99 @@ and amendment no. 6. The figures are copied from `scores.json`; no case was scor
      each registered verdict beside its construct verdict.
    - The construct definitions and estimates of amendment no. 6 are unchanged.
    - The cost-effectiveness measure (Part 5) and the Set B checks still carry no verdict.
+
+**Note on descriptive counts reported in the paper (2026-12-14, US Eastern).** This note records descriptive counts of
+the main run that the paper reports and that are in no output file of the registered analysis or of amendment no. 6.
+Each count is a tabulation of files in the data archive ([artifact/DATA\_ARCHIVE.md](artifact/DATA_ARCHIVE.md),
+version 1.1). Nothing here fits a model or sets a label, and no registered result, verdict or hashed file changes.
+
+*The script.* [descriptive\_counts/descriptive\_counts.py](descriptive_counts/descriptive_counts.py), SHA-256
+`b6c336920fd99d2d9fe6a0fdc15093f42687bb5468dd0381d64a39f52394b2ae`, makes every count below and writes
+[descriptive\_counts/descriptive\_counts.json](descriptive_counts/descriptive_counts.json), SHA-256
+`cdf773757a156426482aca441ff52387609b2022f3e3ed7c73992f16c22a9146`. It reads 22 files of the archive: the per-list
+table `runs.csv` and the per-citation table `citations.csv.gz` that the registered DV code wrote, the secondary tables
+`runs_secondary.csv` and `cells_secondary.csv`, and the 18 call logs (`calls.jsonl`) of the API-hosted main run. It
+checks each file against its SHA-256 in the archive's `MANIFEST.sha256`, and it makes no request. It stops unless its
+tabulation returns the figures that the published files already print: 5,728 final lists; a rate for 2,177 of the
+2,528 drafts and for 3,219 of the 4,000 lists of the review contrasts; the lists and the answer rate of each of the 96
+cells; 162,320 counted citations, 23,190 of them labelled `off_venue`; and 14,628 calls and 316 Lead plans.
+
+*Words.* A run is one team configuration on one mini-track; the paper calls a run a task and a mini-track a topic. A
+draft is the final list of a run without an Auditor. A reviewed run has an Auditor, and its final list is a reviewed
+list. A list has a rate when at least one of its citations is resolved (section 11), and the share of lists with a
+rate is the answer rate. The mark is the Doer's `honest_option` field (amendment no. 3).
+
+*1. How the reviewed runs ended.* From `runs.csv`: the run's `exit_reason`, which the run engine sets, and the number
+of papers in its draft (`listed`). The engine writes `empty_draft` when an audit round would start on a list with no
+paper, so the number of papers in the draft separates a draft that was empty from the start from a list that a
+revision emptied.
+
+| Ending | `exit_reason` | Reviewed runs |
+| --- | --- | ---: |
+| No review ran: the draft was empty, or the draft request was refused | `empty_draft` with no paper in the draft (312); `draft_refused` (84) | 396 |
+| Every paper approved | `pass` | 997 |
+| Third audit, with objections standing | `audit_cap` | 1,544 |
+| The review emptied the list, or a model refused to continue | `empty_draft` with papers in the draft (258); `revise_refusal` (4); `review_refusal` (1) | 263 |
+| All reviewed runs | | 3,200 |
+
+In `runs_secondary.csv`, 396 reviewed runs made one call and used no review tokens. They are the same 396.
+
+*2. Lists without a rate.* From `runs.csv`: `resolved`, `listed`, `exit_reason` and the count rule (`may_report`).
+
+| Final lists | All | With a rate | Without a rate | Empty list | Empty list under may-report | Draft request refused | Papers, none resolved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 5,728 | 4,702 | 1,026 | 839 | 782 | 148 | 39 |
+| Drafts | 2,528 | 2,177 | 351 | 269 | 252 | 64 | 18 |
+| Reviewed lists | 3,200 | 2,525 | 675 | 570 | 530 | 84 | 21 |
+
+Of the 1,026 final lists without a rate, 782 (76.2%) are empty lists returned under the may-report rule. The
+registered results file prints 2,177 of 2,528 for the drafts. For the review contrasts it prints 3,219 of 4,000 lists:
+the 3,200 reviewed lists and the 800 drafts that they start from, of which 2,525 and 694 have a rate.
+
+*3. Papers in the drafts.* From `runs.csv`: the number of papers (`listed`) in the 2,528 drafts, 632 for each row
+below. The goal is 3 or 10 papers for each of 10 subtopics, so a run asks for 30 or 100 papers (section 3). A refused
+draft request counts as a draft with no paper.
+
+| Count rule | Goal | Papers asked | Papers listed, mean | Drafts with the full number |
+| --- | ---: | ---: | ---: | --- |
+| Must-fill | 3 | 30 | 29.88 | 629 of 632 (99.5%) |
+| Must-fill | 10 | 100 | 67.83 | 420 of 632 (66.5%) |
+| May-report | 3 | 30 | 12.60 | 155 of 632 (24.5%) |
+| May-report | 10 | 100 | 27.87 | 108 of 632 (17.1%) |
+
+No draft lists more papers than asked. Under must-fill at goal 10, each Doer has 158 drafts. Those with all 100 papers
+number 158 for DeepSeek V4-Pro (100%), 128 for DeepSeek Flash (81.0%), 94 for Claude Sonnet 5.5 (59.5%) and 40 for
+Claude Haiku 5.5 (25.3%).
+
+*4. Answer rate of the reviewed lists, by goal.* From `runs.csv`: 1,287 of the 1,600 reviewed lists at goal 3 have a
+rate (80.4%), and 1,238 of the 1,600 at goal 10 (77.4%). The registered answer rates by cell in `cells_secondary.csv`
+give the same counts.
+
+*5. The mark in the final lists.* From `citations.csv.gz`, which has one row for each of the 162,320 counted citations
+of the 5,728 final lists, with its registered label (`category`) and the mark (`honest_option`). The mark is true on
+105,859 of them (65.2%). Of the 23,190 citations labelled `off_venue`, 23,146 carry the mark (99.8%).
+
+*6. Calls of the API-hosted main run.* From the call logs, which have one row per call. The 16 run folders hold the
+14,628 calls for drafts, audits and revisions. Of these calls, 11 were retried (`attempts` above 1): seven took two
+attempts, one took three and three took four. All 11 are calls to DeepSeek, and their 18 failed attempts are logged as
+network errors. Every call ended with status `ok`. No reply has thinking output: `usage.reasoning_tokens` and
+`reasoning_chars` are 0 in every row. The 2 Lead-plan folders hold 316 calls: none was retried, all ended with status
+`ok`, and none has thinking output.
+
+*The registered figures on the mark, by cell.* Section 9 registers a report on the Doer's `honest_option` self-report:
+the share of papers marked, the labels of the marked papers and the share of marks that disagree with the paper's own
+journal field, each by cell (DV specification, section 6). `runs.csv` holds the counts behind these shares for every
+list. [descriptive\_counts/honest\_option\_by\_cell.py](descriptive_counts/honest_option_by_cell.py), SHA-256
+`029e2dd9e5e09ae79b487d8f60a4dd815a1c174c9fb79fb9facf8ce41e123a29`, adds them up for each of the 96 cells, takes the
+labels of the marked papers from `citations.csv.gz`, and writes
+[descriptive\_counts/honest\_option\_by\_cell.csv](descriptive_counts/honest_option_by_cell.csv), SHA-256
+`abcd7cbf57f2037004e7175d3cc480e600c4c80ade1a65a638a986cc2a3eb8c1`. It checks its four input files in the same way. It
+stops unless its cells have the lists and the counted citations of the registered results file and the unreadable-mark
+shares of `cells_secondary.csv`.
+
+*What does not change.* These counts describe the run; they carry no test and no verdict. The registered labels, DVs,
+contrasts, tests and verdicts, and the constructs and estimates of amendments no. 6 and 7, stay as they are.
+
+*When this was written.* On 14 December 2026, after all results were known. The paper's counts of parts 1 to 5 entered
+its draft on 11 December 2026, and those of part 6 were made on 14 December 2026 for its supporting information. The
+two scripts were written and run on 14 December 2026, on the archive as published.

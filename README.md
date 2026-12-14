@@ -19,6 +19,7 @@ Authors are withheld during peer review.
 | [artifact/DATA_ARCHIVE.md](artifact/DATA_ARCHIVE.md) | The data archive on Zenodo: DOI, record and the SHA-256 of every file |
 | [registration/tag2_hashes.sha256](registration/tag2_hashes.sha256) | SHA-256 hashes of the 76 files frozen at `prereg-tag2`, before the main run |
 | [inputs/](inputs/) | The 13 input files frozen before the main run: the prompts, the settings, the task file, the journal lists and the topic lists, each matching its hash in that list |
+| [descriptive_counts/](descriptive_counts/) | The scripts and output files of the note on descriptive counts of 14 December 2026 in AMENDMENTS.md: tabulations of the data archive |
 | [LICENSE.md](LICENSE.md) | The licences: CC BY 4.0 for text, configuration and data; MIT for code |
 | [NOTICE.md](NOTICE.md) | Third-party material that the licences do not cover, and the note on AI-generated content |
 
@@ -34,4 +35,4 @@ The prompt files, the settings files, the task file, the journal lists and the t
 
 Any change after `prereg-tag1` is recorded in [AMENDMENTS.md](AMENDMENTS.md) with its date, the reason, and which data, if any, existed when it was made.
 
-The `release-` tags (`release-1.0` and `release-1.1`, both of 16 November 2026, US Eastern, and later ones on the Releases page) mark versions of the files in `artifact/`. They fix nothing in the registration.
+The `release-` tags (`release-1.0` and `release-1.1`, both of 16 November 2026, US Eastern, and later ones on the Releases page) mark versions of the files in `artifact/` or a dated note added to [AMENDMENTS.md](AMENDMENTS.md). They fix nothing in the registration.

@@ -9,15 +9,17 @@ licences. Third-party material is not covered by either; [NOTICE.md](NOTICE.md) 
 ## Text, configuration and data: CC BY 4.0
 
 The registration documents, the artifact files, the hash lists, the prompt, settings, journal and topic-list files in
-`inputs/`, and the study's data are licensed under the Creative Commons Attribution 4.0 International licence
-(CC BY 4.0). The full text is at https://creativecommons.org/licenses/by/4.0/legalcode.
+`inputs/`, the output files in `descriptive_counts/`, and the study's data are licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0). The full text is at
+https://creativecommons.org/licenses/by/4.0/legalcode.
 
 To give credit, cite the data archive by its DOI, 10.5281/zenodo.24292421.
 
 ## Code: MIT
 
-The code in this repository (`inputs/study_b1/draw_minitracks.py`) is licensed under the MIT License below. The
-study's run engine, citation verifier and analysis code will be released under the same licence at publication.
+The code in this repository (`inputs/study_b1/draw_minitracks.py` and the two scripts in `descriptive_counts/`) is
+licensed under the MIT License below. The study's run engine, citation verifier and analysis code will be released
+under the same licence at publication.
 
 MIT License
 
